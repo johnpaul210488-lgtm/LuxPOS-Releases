@@ -21,7 +21,7 @@ jobs:
     runs-on: windows-latest
     env:
       RELEASE_REPOSITORY: johnpaul210488-lgtm/LuxPOS-Releases
-      RELEASE_TOKEN: ${{ secrets.LUXPOS_RELEASE_TOKEN }}
+      RELEASE_TOKEN: ${{ secrets.POS_RELEASE }}
       VERSION_INPUT: ${{ inputs.version }}
       FIRST_RELEASE: ${{ inputs.first_release }}
     steps:
@@ -33,7 +33,7 @@ jobs:
         shell: pwsh
         run: |
           if (-not $env:RELEASE_REPOSITORY -or $env:RELEASE_REPOSITORY -notmatch '^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$') { throw 'Set the LUXPOS_RELEASE_REPOSITORY variable to OWNER/LuxPOS-Releases.' }
-          if (-not $env:RELEASE_TOKEN) { throw 'Set LUXPOS_RELEASE_TOKEN to a token with release write access to the public release repository.' }
+          if (-not $env:RELEASE_TOKEN) { throw 'Set POS_RELEASE to a token with release write access to the public release repository.' }
           $version = if ($env:VERSION_INPUT) { $env:VERSION_INPUT } else { $env:GITHUB_REF_NAME -replace '^v', '' }
           if ($version -notmatch '^\d+\.\d+\.\d+$') { throw 'Release version must be a stable three-part version such as 1.0.0.' }
           "VERSION=$version" >> $env:GITHUB_ENV
